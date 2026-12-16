@@ -398,14 +398,17 @@ def solve(data):
         return b""
     xs = nums[1:1 + nums[0]]
     results = factor_all(xs)
-    lines = [" ".join(map(str, results[x])) for x in xs]
+    # Cache the rendered line per distinct X: repeats cost one join.
+    rendered = {x: " ".join(map(str, fac)) for x, fac in results.items()}
+    lines = [rendered[x] for x in xs]
     return ("\n".join(lines) + "\n").encode()
 
 
 def main():
     in_name = None
     try:
-        for name in sorted(os.listdir("/input")):
+        # /input holds exactly one .in file; no need to sort the listing.
+        for name in os.listdir("/input"):
             if name.endswith(".in"):
                 in_name = name
                 break
